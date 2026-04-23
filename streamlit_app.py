@@ -1,5 +1,5 @@
 import streamlit as st
-from transformers import pipeline
+from transformers import pipeline, MarianMTModel, MarianTokenizer
 
 st.set_page_config(page_title="Aplikacja NLP", page_icon="🌐", layout="centered")
 
@@ -62,12 +62,12 @@ elif option == "Tłumaczenie: angielski → niemiecki":
         if text.strip():
             with st.spinner("Tłumaczę tekst..."):
                 try:
-                    translator = pipeline(
-                        "translation",
-                        model="Helsinki-NLP/opus-mt-en-de",
-                    )
-                    result = translator(text)
-                    translated = result[0]["translation_text"]
+                    model_name = "Helsinki-NLP/opus-mt-en-de"
+                    tokenizer = MarianTokenizer.from_pretrained(model_name)
+                    model = MarianMTModel.from_pretrained(model_name)
+                    inputs = tokenizer(text, return_tensors="pt", padding=True)
+                    translated_tokens = model.generate(**inputs)
+                    translated = tokenizer.decode(translated_tokens[0], skip_special_tokens=True)
                     st.success("Tłumaczenie zakończone!")
                     st.write("**Wynik:**")
                     st.info(translated)

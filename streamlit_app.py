@@ -63,7 +63,7 @@ elif option == "Tłumaczenie: angielski → niemiecki":
             with st.spinner("Tłumaczę tekst..."):
                 try:
                     translator = pipeline(
-                        "translation_en_to_de",
+                        "translation",
                         model="Helsinki-NLP/opus-mt-en-de",
                     )
                     result = translator(text)
